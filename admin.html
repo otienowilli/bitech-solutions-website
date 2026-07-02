@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - BI-Tech Solutions</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Admin Navigation -->
+    <nav class="navbar admin-navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>Admin Dashboard</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> View Site</a></li>
+                <li><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Login Screen -->
+    <div id="loginScreen" class="admin-login">
+        <div class="login-card">
+            <h2><i class="fas fa-lock"></i> Admin Login</h2>
+            <form id="loginForm" onsubmit="adminLogin(event)">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-large">Login</button>
+                <p class="login-hint">Default: admin / admin123</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="admin-dashboard" style="display: none;">
+        <div class="container">
+            <div class="dashboard-layout">
+                <!-- Sidebar -->
+                <aside class="admin-sidebar">
+                    <ul class="admin-menu">
+                        <li class="active" onclick="showSection('dashboard')">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </li>
+                        <li onclick="showSection('posts')">
+                            <i class="fas fa-newspaper"></i> Blog Posts
+                        </li>
+                        <li onclick="showSection('services')">
+                            <i class="fas fa-cogs"></i> Services
+                        </li>
+                        <li onclick="showSection('quotes')">
+                            <i class="fas fa-file-invoice"></i> Quote Requests
+                        </li>
+                        <li onclick="showSection('contacts')">
+                            <i class="fas fa-envelope"></i> Contact Messages
+                        </li>
+                        <li onclick="showSection('settings')">
+                            <i class="fas fa-sliders-h"></i> Settings
+                        </li>
+                    </ul>
+                </aside>
+
+                <!-- Main Content -->
+                <div class="admin-main">
+                    <!-- Dashboard Section -->
+                    <section id="dashboardSection" class="admin-section">
+                        <h2>Dashboard Overview</h2>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <i class="fas fa-shopping-cart"></i>
+                                <h3 id="totalQuotes">0</h3>
+                                <p>Quote Requests</p>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fas fa-envelope"></i>
+                                <h3 id="totalContacts">0</h3>
+                                <p>Contact Messages</p>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fas fa-newspaper"></i>
+                                <h3 id="totalPosts">12</h3>
+                                <p>Blog Posts</p>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fas fa-users"></i>
+                                <h3 id="totalVisitors">0</h3>
+                                <p>Visitors (Demo)</p>
+                            </div>
+                        </div>
+
+                        <div class="recent-activity">
+                            <h3>Recent Activity</h3>
+                            <div id="activityLog" class="activity-list">
+                                <p class="text-muted">No recent activity</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Blog Posts Section -->
+                    <section id="postsSection" class="admin-section" style="display: none;">
+                        <h2>Manage Blog Posts</h2>
+                        <button class="btn btn-primary" onclick="showAddPostForm()">
+                            <i class="fas fa-plus"></i> Add New Post
+                        </button>
+                        
+                        <div id="addPostForm" class="admin-form" style="display: none;">
+                            <h3>Create New Post</h3>
+                            <form onsubmit="savePost(event)">
+                                <div class="form-group">
+                                    <label>Title</label>
+                                    <input type="text" id="postTitle" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Category</label>
+                                    <select id="postCategory" required>
+                                        <option value="network">Network Operations</option>
+                                        <option value="analytics">Business Intelligence</option>
+                                        <option value="software">Software Development</option>
+                                        <option value="support">Customer Support</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Content</label>
+                                    <textarea id="postContent" rows="10" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Publish Post</button>
+                                <button type="button" class="btn btn-secondary" onclick="hideAddPostForm()">Cancel</button>
+                            </form>
+                        </div>
+
+                        <div id="postsList" class="content-list">
+                            <!-- Posts will be listed here -->
+                        </div>
+                    </section>
+
+                    <!-- Services Section -->
+                    <section id="servicesSection" class="admin-section" style="display: none;">
+                        <h2>Manage Services</h2>
+                        <p>Service management coming soon...</p>
+                    </section>
+
+                    <!-- Quote Requests Section -->
+                    <section id="quotesSection" class="admin-section" style="display: none;">
+                        <h2>Quote Requests</h2>
+                        <div id="quotesList" class="content-list">
+                            <p class="text-muted">No quote requests yet</p>
+                        </div>
+                    </section>
+
+                    <!-- Contact Messages Section -->
+                    <section id="contactsSection" class="admin-section" style="display: none;">
+                        <h2>Contact Messages</h2>
+                        <div id="contactsList" class="content-list">
+                            <p class="text-muted">No contact messages yet</p>
+                        </div>
+                    </section>
+
+                    <!-- Settings Section -->
+                    <section id="settingsSection" class="admin-section" style="display: none;">
+                        <h2>Settings</h2>
+                        <p>Settings management coming soon...</p>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
