@@ -152,3 +152,4 @@ The website is static and can be deployed to:
 - Any web hosting service
 
 Simply upload all files to your hosting provider.
+# bitech-solutions-website
